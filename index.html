@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>おとのは テスター募集</title>
+<meta name="description" content="Android の音楽プレイヤー「おとのは」の、Google Play 公開前テストに参加してくれる方を募集しています。">
+<link rel="icon" type="image/webp" href="data:image/webp;base64,UklGRlwDAABXRUJQVlA4IFADAACQEACdASpAAEAAPjESh0KiIQuGS4wQAYJQBjlvYtfy6o/O+cY9avbO89V0TPUO7y1kUiavRqecD7D8p+SGgAyU35l/kbZfjL8+jOk9D+wZ+p//E4I1aGzKUsYWqPbMVWXDJ+KX2IkAcpqPs0RAYEf1bC9qU+cjsReZdbCdnikU9uhwWKjXPMO0G5EDXAAA/v6IHv+Ic9u/obe/Dl8O+wDXljrNmSb2shcjxPy43FavEiI9mx0ZiPoxrYt/DUsmv6+NjbhwW6qwE7XwXaFgGR4lBXiV+x/vgCHOlvfOHh9q0T/8XPAnciAuE1uP+v/r99rvYZ+/tDsvPAjmlU8bNyIggIlaCGI3SN9pzy9VQ6lLdxX44Mp+QqYfhzLNb0Xgqd1Cezuzpf8fvLpKDwP+w0VkEzPud2+Zv4/RAdoUfUao2eh/J47ck2kjb6FdfrClzJrKTGZXJvpmw8k4yTi9O6MSBvLrefepSLl4WzUzgFWkAGUIeu71+wH12/Dx3bfXUjs4QOcqpWEIcV0RcgJ+zGSliK8mNRnvCQtLABgT+cLYBsxZDGz1R0VTah+JrV7PfTUvWHSeUyp24Xdprr/kUaE69Tren/73u2uWzuverQKR5IT/6LkTDIN+B+i9P1K/uIltCv6B90sZAFe7RBzHnt//BzD4CUV30s2WW3e1vItZr0VFp8BfzF+/idM22a2tbTQ/j/9TswfR/6//fXkZLvGITbJA7956ayARpxhA8kX35AQZcFuGIGPE1axdAUMZh7mTuxzJJ3W6re5X1uFr0sn/1rusvhA7QdhP8RttX52aSIih5AZ9vbi4sjjMm+znPLS8m/xX3WFw/Zz+g1XsLA/rUD2xyPAO5BSkNqJJXO1+ZxX0fTWT9Pe/ggeaH4ek3MSQT2yXe1sJVobsrgm4+r42flnFTY7KQkwdFVIfOATPUq/9QUT18h35/IhUE7oHJ6XntIzXxnkQxSDqZUuuOTS65VDY9gAbz4RSOZBVGfarkVRR0puCeJgAh7Q1sXlK9689qRAh/7cWw6Srx/87kO6zSqUazoUWlKMB5g8mMwtj8tGhZ7EG38eq8bFjBl/w0TTB3/+qHKoX21O6Wh6IV7mFUw+2CML/uGZSJbPm4AAAAA==">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@500;700&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: やさしく、短く。知らない人にお願いする手紙の声
+   IDEA: 葉っぱの形の音（音の葉）。アプリのアイコンの紺と緑をそのまま使う
+   PICTURE: アプリのアイコン（葉っぱ＋音符＋歌詞の行）そのもの
+   COLOUR and TYPE: アイコンの紺 #1F2A44 の地、葉の緑 #9cc791（濃い方 #4a7446）、淡い黄緑 #e4f0cc。見出しは Zen Maru Gothic、本文は Noto Sans JP
+   LAYOUT: 最初の画面に呼びかけと絵、その下に条件・手順・できること・よくある質問 */
+:root{color-scheme:light dark;
+--bg:light-dark(#f6f9f4,#141c2e);--ink:light-dark(#14212f,#e9f1ec);--sub:light-dark(#4a5a68,#a9b8c4);
+--night:#1F2A44;--leaf:#9cc791;--leafd:light-dark(#4a7446,#9cc791);--card:light-dark(#ffffff,#1c2640);--line:light-dark(#dbe5d6,#2c3a58)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.75 "Noto Sans JP",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Zen Maru Gothic","Noto Sans JP",sans-serif;font-weight:700;line-height:1.25;text-wrap:balance;margin:0}
+h2{font-size:clamp(24px,3.2vw,32px);margin-bottom:18px}
+h3{font-size:18px;margin-bottom:6px}
+p{margin:0 0 12px}
+a{color:var(--leafd)}
+.band{padding:clamp(32px,5vw,72px) max(5vw,16px)}
+.wrap{max-width:1040px;margin:0 auto}
+.hero{background:var(--night);color:#f2f7f4}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:center}
+.tag{display:inline-block;background:var(--leaf);color:#0f1a10;font-weight:700;border-radius:999px;padding:4px 14px;font-size:14px;margin-bottom:16px}
+.hero h1{font-size:clamp(36px,5.4vw,52px);line-height:1.1;margin-bottom:16px}
+.hero h1 small{display:block;font-size:.42em;font-weight:500;color:#e4f0cc;margin-top:10px;line-height:1.4}
+.hero p{color:#dbe3ea;font-size:17px;max-width:34em}
+.cta{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 24px;border-radius:999px;background:var(--leaf);color:#0f1a10;font-weight:700;text-decoration:none;margin-top:8px}
+.cta:focus-visible,.btn:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.art{position:relative;aspect-ratio:1/1;max-width:340px;width:100%;justify-self:center}
+.art img{width:100%;height:100%;display:block;border-radius:22%;box-shadow:0 24px 60px rgba(0,0,0,.45),0 0 0 1px rgba(228,240,204,.12);animation:float 4s ease-in-out infinite alternate}
+@keyframes float{from{transform:translateY(0) rotate(-2deg)}to{transform:translateY(-10px) rotate(1deg)}}
+@media (prefers-reduced-motion:reduce){.art img{animation:none}}
+.facts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.fact{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px}
+.fact b{display:block;font-family:"Zen Maru Gothic",sans-serif;font-size:22px;color:var(--leafd);margin-bottom:4px}
+.fact span{color:var(--sub);font-size:15px}
+.steps{list-style:none;margin:0;padding:0;display:grid;gap:14px;counter-reset:s}
+.steps li{counter-increment:s;display:grid;grid-template-columns:48px minmax(0,1fr);gap:16px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px}
+.steps li::before{content:counter(s);width:44px;height:44px;border-radius:50%;background:var(--night);color:var(--leaf);display:grid;place-items:center;font:700 20px "Zen Maru Gothic",sans-serif}
+.btn{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:999px;border:2px solid var(--leafd);color:var(--leafd);font-weight:700;text-decoration:none;margin-top:6px}
+.btn[aria-disabled=true]{border-style:dashed;opacity:.65;pointer-events:none}
+.note{color:var(--sub);font-size:14px}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(16px,3vw,32px)}
+.list{margin:0;padding-left:1.2em}.list li{margin-bottom:6px}
+.plus{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px}
+.qa details{border-bottom:1px solid var(--line);padding:14px 0}
+.qa summary{cursor:pointer;font-weight:700;min-height:28px}
+.qa details p{margin:10px 0 0;color:var(--sub)}
+footer{background:var(--night);color:#cfd8e2;font-size:14px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:12px 28px;justify-content:space-between}
+footer a{color:var(--leaf)}
+@media(max-width:820px){.facts{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.hero .wrap,.two{grid-template-columns:minmax(0,1fr)}.art{max-width:300px;order:-1}}
+</style>
+</head>
+<body>
+<header class="band hero">
+ <div class="wrap">
+  <div>
+   <span class="tag">テスター募集中</span>
+   <h1>おとのは<small>スマホの中の音楽を、ていねいに聴く Android の音楽プレイヤー</small></h1>
+   <p>個人で作っている音楽プレイヤーを Google Play で公開するために、14日間のテストに参加してくださる方を探しています。Android スマホがあれば、無料で参加できます。</p>
+   <a class="cta" href="#join">参加のしかたを見る</a>
+  </div>
+  <div class="art"><img src="data:image/webp;base64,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" width="440" height="440" alt="おとのはのアイコン（緑の葉っぱに音符と歌詞の行）"></div>
+ </div>
+</header>
+
+<section class="band">
+ <div class="wrap">
+  <h2>参加の条件</h2>
+  <div class="facts">
+   <div class="fact"><b>Android</b><span>Android のスマホ</span></div>
+   <div class="fact"><b>Google アカウント</b><span>Gmail のアドレスで参加します</span></div>
+   <div class="fact"><b>14日間</b><span>テストから抜けずに入れたままにする</span></div>
+   <div class="fact"><b>無料</b><span>お金はかかりません。有料機能を買う必要もありません</span></div>
+  </div>
+ </div>
+</section>
+
+<section class="band" id="join" style="padding-top:0">
+ <div class="wrap">
+  <h2>参加のしかた</h2>
+  <ol class="steps">
+   <li><div><h3>テスターのグループに入る</h3><p>Google グループに参加すると、テストの対象になります。</p><a class="btn" aria-disabled="true">グループに参加（準備中）</a></div></li>
+   <li><div><h3>テストに参加する</h3><p>テスト参加のページで「テスターになる」を押します。</p><a class="btn" aria-disabled="true">テスト参加ページ（準備中）</a></div></li>
+   <li><div><h3>Google Play から入れる</h3><p>参加のあと、Google Play の「おとのは」のページから入れられるようになります。</p></div></li>
+   <li><div><h3>14日間、入れたままにする</h3><p>途中でテストから抜けると数え直しになります。時々使ってみて、気づいたことがあれば教えてください。</p></div></li>
+  </ol>
+  <p class="note" style="margin-top:14px">参加のリンクは、テストの準備ができしだいここに載せます。</p>
+ </div>
+</section>
+
+<section class="band" style="padding-top:0">
+ <div class="wrap two">
+  <div>
+   <h2>できること</h2>
+   <ul class="list">
+    <li>端末の曲の再生・一覧・プレイリスト・キュー</li>
+    <li>イコライザー、おやすみタイマー、ウィジェット</li>
+    <li>Android Auto、曲ごとの音量、続きから再生</li>
+    <li>歌詞の表示（貼った歌詞・LRC ファイル・曲に埋め込まれた歌詞）</li>
+    <li>ネットラジオ、お気に入り、バックアップ</li>
+   </ul>
+   <p class="note">アカウント登録や広告はありません。</p>
+  </div>
+  <div class="plus">
+   <h2 style="font-size:24px">おとのは プラス</h2>
+   <p>聞き取り・練習・家のネットワークの曲・波形とスペクトル・クロスフェード・聴いた記録の集計は、買い切りの「おとのは プラス」で使えます。</p>
+   <p class="note">テストでは買わなくて大丈夫です。無料の機能だけで十分に試せます。</p>
+  </div>
+ </div>
+</section>
+
+<section class="band qa" style="padding-top:0">
+ <div class="wrap">
+  <h2>よくある質問</h2>
+  <details><summary>お金はかかりますか？</summary><p>かかりません。アプリは無料で、テストのために何かを買う必要もありません。</p></details>
+  <details><summary>どんな情報が送られますか？</summary><p>曲の一覧や再生の記録はスマホの中だけで扱い、作者に送られることはありません。参加に使ったメールアドレスは、作者がテスターの管理にだけ使います。</p></details>
+  <details><summary>14日より前にやめたくなったら？</summary><p>いつでもテストから抜けられます。ただ、公開の条件が「12人以上が14日続けて参加」なので、できれば最後まで入れておいていただけると助かります。</p></details>
+  <details><summary>感想はどこに送ればいいですか？</summary><p>Google Play のアプリのページから非公開のフィードバックを送れます。ほかの連絡先は準備中です。</p></details>
+ </div>
+</section>
+
+<footer class="band">
+ <div class="wrap">
+  <span>おとのは — Android の音楽プレイヤー</span>
+  <a href="privacy/">プライバシーポリシー（準備中）</a>
+ </div>
+</footer>
+</body>
+</html>

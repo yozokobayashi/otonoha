@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>おとのは FFmpeg のソースコード</title>
+<style>
+:root{color-scheme:light dark}
+body{margin:0;font:16px/1.8 system-ui,"Noto Sans JP",sans-serif;background:light-dark(#f6f9f4,#141c2e);color:light-dark(#14212f,#e9f1ec)}
+main{max-width:44em;margin:0 auto;padding:48px 20px}
+h1{font-size:28px;margin:0 0 16px;line-height:1.3}
+h2{font-size:20px;margin:36px 0 8px}
+a{color:light-dark(#4a7446,#9cc791)}
+code,pre{font:14px/1.6 ui-monospace,SFMono-Regular,Menlo,monospace}
+pre{white-space:pre-wrap;word-break:break-all;background:light-dark(#ffffff,#1c2640);border:1px solid light-dark(#dbe5d6,#2c3a58);border-radius:8px;padding:12px}
+table{border-collapse:collapse;width:100%}
+th,td{text-align:left;vertical-align:top;padding:6px 8px;border-bottom:1px solid light-dark(#dbe5d6,#2c3a58)}
+td code{word-break:break-all}
+</style>
+</head>
+<body>
+<main>
+<h1>おとのは FFmpeg のソースコード</h1>
+<p>Android の音楽プレイヤー「おとのは」は、WMA を FLAC か M4A に変換するために FFmpeg の一部（libavformat・libavcodec・libswresample・libavutil）を共有ライブラリとして組み込んでいます。FFmpeg は GNU LGPL 2.1 以降で配布されています。このページでは、アプリに入っている FFmpeg のソースコードと、同じものを組み直すための材料を公開しています。</p>
+
+<h2>組み込んでいる FFmpeg</h2>
+<ul>
+<li>版: FFmpeg 9.1。<strong>改変していません</strong>（<a href="oss/changes.diff">changes.diff</a> は空です）。</li>
+<li>ライセンス: GNU LGPL 2.1 以降（GPL・nonfree の部分は入れていません。組んだ libavcodec の <code>avcodec_license()</code> は「LGPL version 2.1 or later」）。</li>
+<li>組み方: Android NDK r28c（28.2.13676358）、API 29、arm64-v8a 向けの共有ライブラリ。アプリには動的にリンクしています。</li>
+</ul>
+
+<h2>ダウンロード</h2>
+<table>
+<tr><th>ファイル</th><th>中身</th></tr>
+<tr><td><a href="oss/ffmpeg-9.1.tar.xz">ffmpeg-9.1.tar.xz</a></td><td>FFmpeg 9.1 のソース（公式の tarball の写し）。SHA-256 <code>1a4d394ae63d190a526cd052eb4415c156b5c5e2df37efab41a7de0b8fde2433</code>。元の配布: <a href="https://ffmpeg.org/releases/ffmpeg-9.1.tar.xz">ffmpeg.org</a></td></tr>
+<tr><td><a href="oss/build.sh">build.sh</a></td><td>組み立ての手順（tarball の照合・configure・make・strip）</td></tr>
+<tr><td><a href="oss/BUILD_INFO">BUILD_INFO</a></td><td>configure の全引数と、組んだ各 .so の SHA-256</td></tr>
+<tr><td><a href="oss/changes.diff">changes.diff</a></td><td>FFmpeg への変更（空＝変更なし）</td></tr>
+<tr><td><a href="oss/README.md">README.md</a></td><td>材料の説明と組み方・差し替え方</td></tr>
+<tr><td><a href="oss/SHA256SUMS">SHA256SUMS</a></td><td>上のファイルの SHA-256</td></tr>
+<tr><td><a href="oss/LICENSE-LGPL-2.1.txt">LICENSE-LGPL-2.1.txt</a></td><td>GNU LGPL 2.1 の本文</td></tr>
+</table>
+
+<h2>configure の引数</h2>
+<pre>--prefix=PREFIX --target-os=android --arch=aarch64 --cpu=armv8-a --enable-cross-compile --cc=NDK_BIN/aarch64-linux-android29-clang --cxx=NDK_BIN/aarch64-linux-android29-clang++ --nm=NDK_BIN/llvm-nm --ar=NDK_BIN/llvm-ar --ranlib=NDK_BIN/llvm-ranlib --strip=NDK_BIN/llvm-strip --disable-gpl --disable-nonfree --disable-version3 --enable-shared --disable-static --disable-programs --disable-doc --disable-debug --disable-network --disable-autodetect --disable-avdevice --disable-avfilter --disable-swscale --disable-everything --enable-demuxer=asf --enable-decoder=wmav1,wmav2,wmapro,wmalossless --enable-encoder=flac --enable-muxer=flac --enable-protocol=file --enable-swresample --enable-pic --extra-ldflags=-Wl,-z,max-page-size=16384</pre>
+<p><code>PREFIX</code> は出力先、<code>NDK_BIN</code> は NDK の <code>toolchains/llvm/prebuilt/linux-x86_64/bin</code> です。</p>
+
+<h2>組み方</h2>
+<p>Linux（x86_64）で、NDK 28.2.13676358 を <code>ANDROID_NDK_HOME</code> に置き、<code>sh build.sh</code> を実行します。build.sh は tarball の SHA-256 を照らしてから組みます。くわしくは <a href="oss/README.md">README.md</a> を見てください。</p>
+
+<h2>差し替え方</h2>
+<p>APK の <code>lib/arm64-v8a/</code> にある <code>libavformat.so</code>・<code>libavcodec.so</code>・<code>libswresample.so</code>・<code>libavutil.so</code> を、同じ版の ABI を持つご自分で組んだものに置き換え、APK に署名し直して入れれば、アプリはそれを使います。アプリ側の橋（<code>libneirowma.so</code>）は FFmpeg の公開 API だけを呼びます。</p>
+
+<h2>English</h2>
+<p>The Otonoha Android app uses libraries from the <a href="https://ffmpeg.org">FFmpeg</a> project (libavformat, libavcodec, libswresample, libavutil) under the GNU LGPL v2.1 or later. FFmpeg 9.1 is used unmodified, built as shared libraries in an LGPL-only configuration and dynamically linked. The corresponding source code and build scripts are available for download above.</p>
+
+<p><a href="./">おとのはのページへ戻る</a></p>
+</main>
+</body>
+</html>

@@ -1,0 +1,13 @@
+version=9.1
+url=https://ffmpeg.org/releases/ffmpeg-9.1.tar.xz
+sha256=1a4d394ae63d190a526cd052eb4415c156b5c5e2df37efab41a7de0b8fde2433
+ndk=28.2.13676358
+api=29
+abi=arm64-v8a
+changes=none
+avcodec_license=LGPL version 2.1 or later
+configure=--prefix=PREFIX --target-os=android --arch=aarch64 --cpu=armv8-a --enable-cross-compile --cc=NDK_BIN/aarch64-linux-android29-clang --cxx=NDK_BIN/aarch64-linux-android29-clang++ --nm=NDK_BIN/llvm-nm --ar=NDK_BIN/llvm-ar --ranlib=NDK_BIN/llvm-ranlib --strip=NDK_BIN/llvm-strip --disable-gpl --disable-nonfree --disable-version3 --enable-shared --disable-static --disable-programs --disable-doc --disable-debug --disable-network --disable-autodetect --disable-avdevice --disable-avfilter --disable-swscale --disable-everything --enable-demuxer=asf --enable-decoder=wmav1,wmav2,wmapro,wmalossless --enable-encoder=flac --enable-muxer=flac --enable-protocol=file --enable-swresample --enable-pic --extra-ldflags=-Wl,-z,max-page-size=16384
+libavutil.so=f6951e487f93614efda4bc4cd2bf87687777af503ccb2a0ae12f89555d019046
+libswresample.so=654287a3ebebb2b6a9fc2471bec2cbc66a7c932f1ba548d617a70320196cc695
+libavcodec.so=6815077f5bd0616eccef7089a43ed6c5fc33ed7401e47d822cfb042b7df1e516
+libavformat.so=350bdf918f2405a763f56f4cf287d58b7dcf4e62d8f335d58ef392d41c883ce7
